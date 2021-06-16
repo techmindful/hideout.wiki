@@ -1,4 +1,4 @@
-Hideout can be hosted on a linux system with amd64 CPU. Ideally I'd like to host it on a Raspberry Pi, because it's very affordable. But Haskell didn't play well with the ARM CPU on my Pi 3. So currently I've only successfully hosted Hideout on a spare laptop. I'll try Pi 4 when I get one. Rented VPS works too, but it's not ideal for Hideout. See section titled "Hideout is designed to be self-hosted" in [README](https://github.com/techmindful/hideout#hideout-is-designed-to-be-self-hosted).
+Hideout can be hosted on a linux system with AMD64 CPU. Ideally I'd like to host it on a Raspberry Pi, because it's very affordable. But Haskell didn't play well with the ARM CPU on my Pi 3. So currently I've only successfully hosted Hideout on a spare laptop. I'll try Pi 4 when I get one. Rented VPS works too, but it's not ideal for Hideout. See section titled "Hideout is designed to be self-hosted" in [README](https://github.com/techmindful/hideout#hideout-is-designed-to-be-self-hosted).
 
 Hideout is tested to work on Debian. Testing on other distros is very welcomed.
 
