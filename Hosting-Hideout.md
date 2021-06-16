@@ -5,7 +5,7 @@ Hideout is tested to work on Debian. Testing on other distros is very welcomed.
 ---
 
 This guide assumes:
-* Hideout will be hosted at `/home/user/hideout-1.0.0`. Version number may be different.
+* Hideout will be hosted at `/home/user/hideout-1.0.0`. Your version number may be different.
 * Domain name will be `ourhideout.xyz`.
 
 To host hideout, first download the latest release from the release page: https://github.com/techmindful/hideout/releases
