@@ -49,7 +49,7 @@ http {
     include /etc/nginx/conf.d/*.conf;
 }
 ```
-Notice the last line `include /etc/nginx/conf.d/*.conf;`. It brings in all the extra configs stored in `/etc/nginx/conf.d`. So let's create a config for Hideout at `/etc/nginx/conf.d/ourhideout.xyz.conf`:
+Notice the last line `include /etc/nginx/conf.d/*.conf;`. It brings in all the extra configs stored in `/etc/nginx/conf.d`. So let's rename the default `/etc/nginx/conf.d/default.conf` into something with a different postfix, like `/etc/nginx/conf.d/default.conf_default`, so that it won't be included. Then let's create a config for Hideout at `/etc/nginx/conf.d/ourhideout.xyz.conf`:
 ```
 server {
 
