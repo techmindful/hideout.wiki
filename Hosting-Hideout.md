@@ -80,3 +80,52 @@ Now is the time to setup domain name, DNS, and HTTPS. I'm going to switch to my 
 In my case, I'm hosting Hideout behind Mullvad VPN with its (open-source) app, which allows port-forwarding. It's an easy process, and I don't need to setup port-forwarding elsewhere. If you are hosting Hideout without a VPN, you probably need to setup port-forwarding on your router and firewall. A caveat is that Mullvad assigns me a random port number. Let's assume it's 50000 in this guide. This requires me to change the `listen 80` in `ourhideout.xyz.conf` to `listen 50000.
 
 I get my domain name at Njalla: https://njal.la/, a "privacy-aware domain service". For the domain's DNS, I add an A record, fill in its name with "www", and its content with the "Out" IP shown on my Mullvad app. I give the record a short TTL. I don't continue until I test to see that I can reach Hideout by visiting `http://www.ourhideout.xyz:50000`.
+
+The next step is to enable HTTPS. Unlike domain and VPN, an HTTPS certificate can be acquired freely with EFF's Certbot: https://certbot.eff.org/. The instruction there is pretty simple to follow. I let Certbot modify my nginx config, and the final `ourhideout.xyz.conf` looks like this:
+```
+server {
+
+  server_name www.ourhideout.xyz;
+
+  root /home/user/hideout-1.0.0/;
+
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  location ~ /api {
+    proxy_pass http://localhost:9000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+  }
+
+  # SSL cert
+  listen 50000 ssl;
+  ssl_certificate /etc/letsencrypt/live/www.ourhideout.xyz/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/www.ourhideout.xyz/privkey.pem;
+  include /etc/letsencrypt/options-ssl-nginx.conf;
+  ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+}
+
+# The traditional redirection from HTTP to HTTPS,
+# Is not needed here. Because user only has 1 option for the port,
+# If the server is behind Mullvad VPN.
+#server {
+#
+#  server_name www.ourhideout.xyz
+#
+#  if ($host = www.ourhideout.xyz) {
+#    return 301 https://$host$request_uri;
+#  }
+#
+#  listen 80;
+#
+#  return 404;
+#
+#}
+```
+I modified it further after Certbot's operation. See the commented out block at the end.
+
+At this point, I've successfully hosted Hideout on a computer I physically own, behind VPN, over HTTPS. I can access it in browser at `https://www.ourhideout.xyz:50000`. Note that no piece of the URL can be left out. I need to specify all of `https`, `www`, and port number `50000`.
